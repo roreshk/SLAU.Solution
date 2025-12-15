@@ -1,0 +1,12 @@
+{
+  "profiles": {
+    "SLAU.Worker": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "applicationUrl": "https://localhost:58284;http://localhost:58286"
+    }
+  }
+}

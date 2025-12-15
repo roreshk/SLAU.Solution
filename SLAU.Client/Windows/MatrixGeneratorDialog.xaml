@@ -1,0 +1,80 @@
+<Window x:Class="SLAU.Client.Windows.MatrixGeneratorDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Генератор матрицы" 
+        Height="450" Width="500"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="#F5F5F5">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <TextBlock Grid.Row="0" Text="Генерация матрицы системы" 
+                   FontSize="18" FontWeight="Bold" Margin="0,0,0,15"/>
+
+        <!-- Параметры генерации -->
+        <GroupBox Grid.Row="1" Header="Параметры генерации" Padding="15">
+            <StackPanel>
+                <!-- Размер матрицы -->
+                <StackPanel Margin="0,0,0,15">
+                    <TextBlock Text="Размер матрицы (N x N):" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                    <TextBox Text="{Binding MatrixSize, UpdateSourceTrigger=PropertyChanged}" 
+                             Width="100" HorizontalAlignment="Left"/>
+                    <TextBlock Text="От 1 до 50000" FontSize="11" Foreground="#666" Margin="0,3,0,0"/>
+                </StackPanel>
+
+                <!-- Тип генерации -->
+                <StackPanel Margin="0,0,0,15">
+                    <TextBlock Text="Тип матрицы:" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                    <ComboBox SelectedItem="{Binding MatrixType, Mode=TwoWay}" 
+                              ItemsSource="{Binding MatrixTypes}"
+                              DisplayMemberPath="Name"
+                              Width="300" HorizontalAlignment="Left"/>
+                </StackPanel>
+
+                <!-- Диапазон значений (для случайной матрицы) -->
+                <StackPanel x:Name="RangePanel" Margin="0,0,0,15" Visibility="{Binding ShowRangeControls}">
+                    <TextBlock Text="Диапазон значений:" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="От:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                        <TextBox Grid.Column="1" Text="{Binding MinValue, UpdateSourceTrigger=PropertyChanged}" 
+                                 Width="80" Margin="0,0,15,0"/>
+                        <TextBlock Grid.Column="2" Text="До:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                        <TextBox Grid.Column="3" Text="{Binding MaxValue, UpdateSourceTrigger=PropertyChanged}" 
+                                 Width="80"/>
+                    </Grid>
+                </StackPanel>
+
+                <!-- Описание типа -->
+                <Border Background="#E3F2FD" CornerRadius="5" Padding="10" Margin="0,10,0,0">
+                    <TextBlock Text="{Binding MatrixTypeDescription}" 
+                               TextWrapping="Wrap" FontSize="11"/>
+                </Border>
+            </StackPanel>
+        </GroupBox>
+
+        <!-- Кнопки -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" 
+                    HorizontalAlignment="Right" Margin="0,15,0,0">
+            <Button Content="Отмена" Click="Cancel_Click" 
+                    Width="100" Margin="0,0,10,0" 
+                    Background="#757575" Foreground="White"/>
+            <Button Content="Сгенерировать" Click="Generate_Click" 
+                    Width="120" IsDefault="True"
+                    Background="#4CAF50" Foreground="White"
+                    IsEnabled="{Binding CanGenerate}"/>
+        </StackPanel>
+    </Grid>
+</Window>
+
